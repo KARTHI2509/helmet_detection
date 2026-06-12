@@ -1,0 +1,65 @@
+# Helmet Detection Configuration
+
+# Project paths
+paths:
+  data_dir: "database"
+  models_dir: "models"
+  outputs_dir: "outputs"
+  videos_dir: "videos"
+  logs_dir: "logs"
+
+# Model configuration
+model:
+  # YOLOv8 model variant to train
+  # yolov8n is the smallest and fastest pretrained model
+  size: "yolov8n"
+  pretrained_weights: "yolov8n.pt"
+  # Number of classes defined in database/data.yaml
+  num_classes: 3
+  classes:
+    - "LP"
+    - "helmet"
+    - "no helmet"
+
+# Training configuration
+training:
+  epochs: 100
+  batch_size: 16
+  img_size: 640
+  dataset_yaml: "database/data.yaml"
+  project_dir: "models/trained"
+  run_name: "helmet_yolov8n"
+  # Device: auto picks CUDA when available, otherwise CPU
+  device: "auto"
+  # Number of workers for data loading
+  workers: 4
+  patience: 20  # Early stopping patience
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+
+# Data augmentation
+augmentation:
+  # Enable/disable augmentation
+  enabled: true
+  # Image transformations
+  hsv_h: 0.015  # HSV-Hue augmentation (fraction)
+  hsv_s: 0.7    # HSV-Saturation augmentation (fraction)
+  hsv_v: 0.4    # HSV-Value augmentation (fraction)
+  degrees: 10   # Rotation degrees
+  translate: 0.1  # Translation (fraction)
+  scale: 0.5    # Scale (fraction)
+  flipud: 0.0   # Flip up-down probability
+  fliplr: 0.5   # Flip left-right probability
+  mosaic: 1.0   # Mosaic augmentation
+
+# Inference configuration
+inference:
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  max_detections: 100
+  
+# Video processing
+video:
+  output_fps: 25
+  frame_skip: 1  # Process every nth frame
+  resize_width: null  # Set to int value to resize, null for original

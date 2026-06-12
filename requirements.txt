@@ -1,0 +1,20 @@
+# Helmet Detection - YOLOv8 training dependencies
+# Install the CPU build of PyTorch by default. Switch to the CUDA build if your machine has an NVIDIA GPU.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.0.0
+torchvision>=0.15.0
+
+ultralytics>=8.3.154
+opencv-python>=4.8.0
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+Pillow>=10.0.0
+tqdm>=4.65.0
+PyYAML>=6.0
+requests>=2.31.0
+
+# Optional utilities used by notebooks and local dataset workflows
+kaggle>=1.5.13
+python-dotenv>=1.0.0
